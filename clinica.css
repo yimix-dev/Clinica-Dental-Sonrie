@@ -904,14 +904,6 @@ html {
   gap: 20px;
 }
 
-/* * {
-  outline: 2px solid red;
-}
-
-.container-opiniones * {
-  outline: 5px solid rgb(0, 255, 0);
-} */
-
 .ver-reseñas {
   display: inline-flex;
   gap: 10px;
@@ -924,3 +916,58 @@ html {
   justify-content: center;
   margin-top: 1.5rem;
 }
+
+#testimonios {
+  margin-bottom: 3rem;
+}
+
+.preguntas-container {
+  font-size: 1.3rem;
+  margin-left: 2rem;
+}
+
+.parrafo-preguntas {
+  color: #0a2540;
+  font-family: var(--fuente-secundaria);
+  font-weight: 475;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  max-width: 620px;
+}
+
+.resaltar {
+  color: #00a3e0;
+  font-weight: 450;
+}
+
+#preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Título y párrafo */
+#preguntas > div:first-child {
+  width: 100%;
+}
+
+/* Columna izquierda */
+.preguntas-container {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* Columna derecha */
+.contacto-faq-container {
+  flex: 1;
+  min-width: 280px;
+}
+
+/* * {
+  outline: 2px solid red;
+}
+
+.container-opiniones * {
+  outline: 5px solid rgb(0, 255, 0);
+} */
