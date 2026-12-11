@@ -921,11 +921,6 @@ html {
   margin-bottom: 3rem;
 }
 
-.preguntas-container {
-  font-size: 1.3rem;
-  margin-left: 2rem;
-}
-
 .parrafo-preguntas {
   color: #0a2540;
   font-family: var(--fuente-secundaria);
@@ -939,29 +934,94 @@ html {
   color: #00a3e0;
   font-weight: 450;
 }
-
 #preguntas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+  align-items: start; /* ambas columnas arrancan en la misma línea */
+  padding: 80px 5%;
+}
+
+/* Mismo tamaño y margen en ambos títulos para que queden al mismo nivel */
+#titulo-preguntas,
+.contacto-faq-container h2 {
+  font-family: var(--fuente-principal);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  font-weight: 650;
+}
+
+.header-preguntas {
+  margin-bottom: 2rem;
+}
+
+/* =========================================
+   SECCIÓN FAQ: MÉTODOS DE CONTACTO
+   ========================================= */
+
+.contacto-faq {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 30px;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-/* Título y párrafo */
-#preguntas > div:first-child {
+.metodo-contacto {
+  display: grid;
+  grid-template-columns: auto 1fr; /* icono | texto */
+  column-gap: 1rem;
+  align-items: center;
+}
+
+/* El icono ocupa las dos filas de texto y se centra entre ellas */
+.metodo-contacto img {
+  grid-row: 1 / span 2;
+  box-sizing: content-box; /* el padding suma al tamaño, no lo reduce */
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Etiqueta ("Llámanos:", "Envíanos un correo a:") */
+.metodo-contacto p {
+  margin: 0;
+  font-family: var(--fuente-principal);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--azul-oscuro);
+}
+
+/* Dato (teléfono, correo) */
+.metodo-contacto a {
+  font-family: var(--fuente-secundaria);
+  font-size: 1rem;
+  color: var(--azul-claro);
+  text-decoration: none;
+  overflow-wrap: anywhere; /* el correo largo no desborda en móvil */
+}
+
+.metodo-contacto a:hover,
+.metodo-contacto a:focus-visible {
+  text-decoration: underline;
+}
+
+.btn-whatsapp {
   width: 100%;
-}
+  padding: 15px;
 
-/* Columna izquierda */
-.preguntas-container {
-  flex: 1;
-  min-width: 280px;
-}
+  background-color: var(--carousel-primary);
+  color: #ffffff;
 
-/* Columna derecha */
-.contacto-faq-container {
-  flex: 1;
-  min-width: 280px;
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+  font-family: var(--fuente-secundaria);
 }
 
 /* * {

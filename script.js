@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIndex = 0; // Inicia con la primera tarjeta seleccionada
 
   function updateCarousel() {
-    // 1. Asignar clase 'active' solo al elemento central
     cards.forEach((card, index) => {
       if (index === currentIndex) {
         card.classList.add("active");
