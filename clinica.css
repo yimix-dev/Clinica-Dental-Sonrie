@@ -940,6 +940,7 @@ html {
   column-gap: 3rem;
   align-items: start; /* ambas columnas arrancan en la misma línea */
   padding: 80px 5%;
+  padding-top: 40px;
 }
 
 /* Mismo tamaño y margen en ambos títulos para que queden al mismo nivel */
@@ -1011,7 +1012,6 @@ html {
   padding: 15px;
 
   background-color: var(--carousel-primary);
-  color: #ffffff;
 
   border: none;
   border-radius: 8px;
@@ -1024,6 +1024,214 @@ html {
   font-family: var(--fuente-secundaria);
 }
 
+.metodo-contacto a.btn-whatsapp {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* =========================================
+   FAQ: ACORDEÓN (details / summary)
+   ========================================= */
+
+.preguntas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Tarjeta */
+.preguntas-container details {
+  background-color: #f0f9ff; /* Azul Hielo */
+  border: 1px solid rgba(10, 37, 64, 0.12);
+  border-radius: 12px;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.preguntas-container details:not([open]):hover {
+  background-color: #e0f2fe;
+}
+
+.preguntas-container details[open] {
+  background-color: var(--blanco);
+  border-color: var(--azul-claro);
+  box-shadow: 0 8px 24px rgba(10, 37, 64, 0.08);
+}
+
+/* Pregunta */
+.preguntas-container summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  font-family: var(--fuente-principal);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--azul-oscuro);
+  cursor: pointer;
+  list-style: none; /* quita el triángulo nativo (Chrome/Firefox) */
+  border-radius: 12px;
+}
+
+.preguntas-container summary::-webkit-details-marker {
+  display: none; /* quita el triángulo nativo (Safari) */
+}
+
+/* Indicador +  /  × */
+.preguntas-container summary::after {
+  content: "+";
+  content: "+" / ""; /* texto alternativo vacío: el lector de pantalla no lee "más" */
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0f2fe;
+  color: var(--azul-oscuro);
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.preguntas-container details[open] summary::after {
+  transform: rotate(45deg); /* "+" gira y se vuelve "×" */
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* Accesibilidad: foco visible para quien navega con teclado */
+.preguntas-container summary:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+/* Respuesta */
+.preguntas-container details p {
+  padding: 0 1.25rem 1.25rem;
+  color: #475569; /* Gris Pizarra del manual */
+  line-height: 1.6;
+}
+
+.preguntas-container details[open] p {
+  animation: faq-aparecer 0.3s ease;
+}
+
+@keyframes faq-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preguntas-container details,
+  .preguntas-container summary::after,
+  .preguntas-container details[open] p {
+    transition: none;
+    animation: none;
+  }
+}
+
+.parrafo-contacto-faq {
+  color: #0a2540;
+  font-family: var(--fuente-secundaria);
+  font-weight: 475;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 620px;
+  text-wrap: balance;
+}
+
+/* =========================================
+   FAQ: TARJETA DE CONTACTO (columna derecha)
+   ========================================= */
+
+.contacto-faq-container {
+  background-color: #f0f9ff; /* Azul Hielo, igual que las preguntas */
+  border: 1px solid rgba(10, 37, 64, 0.12);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+/* Párrafo: mismo tamaño de lectura que el de la izquierda */
+.parrafo-contacto-faq {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #475569; /* Gris Pizarra */
+}
+.contacto-faq-container {
+  position: sticky;
+  top: 2rem;
+}
+/* =========================================
+   FAQ: HORARIO DE ATENCIÓN
+   ========================================= */
+
+.horario-faq {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(10, 37, 64, 0.12);
+}
+
+.horario-faq h3 {
+  margin-bottom: 0.75rem;
+  font-family: var(--fuente-principal);
+  font-size: 1.05rem;
+  color: var(--azul-oscuro);
+}
+
+.horario-faq dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.horario-faq dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.horario-faq dt {
+  color: #475569; /* Gris Pizarra */
+}
+
+/* Badge base: horas de atención */
+.horario-faq dd {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background-color: rgba(
+    16,
+    185,
+    129,
+    0.14
+  ); /* Verde Menta del manual, muy suave */
+  color: #047857; /* verde más oscuro para contraste */
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap; /* la hora no se parte en dos líneas */
+}
+
+/* Variante: cerrado */
+.horario-faq dd.cerrado-horario {
+  background-color: rgba(
+    239,
+    68,
+    68,
+    0.12
+  ); /* Rojo Coral del manual, muy suave */
+  color: #b91c1c;
+}
 /* * {
   outline: 2px solid red;
 }
