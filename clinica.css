@@ -931,7 +931,7 @@ html {
 }
 
 .resaltar {
-  color: #00a3e0;
+  color: #0072a3;
   font-weight: 450;
 }
 #preguntas {
@@ -1011,7 +1011,7 @@ html {
   width: 100%;
   padding: 15px;
 
-  background-color: var(--carousel-primary);
+  background-color: #0a2540;
 
   border: none;
   border-radius: 8px;
@@ -1099,6 +1099,26 @@ html {
 
 .preguntas-container details[open] summary::after {
   transform: rotate(45deg); /* "+" gira y se vuelve "×" */
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* Estado cerrado */
+.preguntas-container details summary::after {
+  content: "+";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+/* Estado abierto */
+.preguntas-container details[open] summary::after {
+  content: "×";
+  transform: none;
   background-color: var(--azul-oscuro);
   color: var(--blanco);
 }
@@ -1234,8 +1254,9 @@ html {
 }
 /* * {
   outline: 2px solid red;
-}
-
-.container-opiniones * {
-  outline: 5px solid rgb(0, 255, 0);
 } */
+
+/* . * { */
+/* outline: 5px solid rgb(0, 255, 0); */
+/* } */
+/*  */
