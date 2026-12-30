@@ -1252,6 +1252,174 @@ html {
   ); /* Rojo Coral del manual, muy suave */
   color: #b91c1c;
 }
+
+/* ===================================
+   UBICACIÓN
+=================================== */
+
+.ubicacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  min-height: 560px;
+  background-color: #f0f9ff;
+}
+
+/* ---------- Columna izquierda ---------- */
+
+.ubicacion-info {
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+  width: 100%;
+  max-width: 620px;
+  padding: 64px clamp(20px, 5vw, 64px);
+}
+
+.ubicacion-etiqueta {
+  margin-bottom: 12px;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#titulo-ubicacion {
+  font-family: var(--fuente-principal);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ubicacion-datos {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 16px;
+  margin: 32px 0;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.ubicacion-datos img {
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  object-fit: contain;
+}
+
+/* ---------- Botones de ruta ---------- */
+
+.ubicacion-rutas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.ruta-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  color: var(--azul-oscuro);
+  text-decoration: none;
+  background-color: var(--blanco);
+  border: 1px solid #cfe8f3;
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.ruta-card:hover {
+  border-color: var(--azul-claro);
+}
+
+.ruta-card:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 3px;
+}
+
+.ruta-card img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ruta-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.ruta-texto small {
+  color: #475569;
+}
+
+.ruta-flecha {
+  margin-left: auto;
+  color: #0369a1;
+  font-size: 1.2rem;
+}
+
+/* ---------- Fotos ---------- */
+
+.fotos-lugar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.fotos-lugar img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ---------- Mapa ---------- */
+
+.ubicacion-mapa {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: calc(100% - 64px);
+  max-width: 640px;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px rgba(10, 37, 64, 0.18);
+}
+
+.ubicacion-mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+}
+
+/* ---------- Tablet y móvil ---------- */
+
+@media (max-width: 900px) {
+  .ubicacion {
+    grid-template-columns: 1fr;
+  }
+
+  .ubicacion-info {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .ubicacion-mapa {
+    width: calc(100% - 40px);
+    max-width: none;
+    height: 360px;
+    margin-bottom: 32px;
+  }
+}
+
 /* * {
   outline: 2px solid red;
 } */
@@ -1260,3 +1428,10 @@ html {
 /* outline: 5px solid rgb(0, 255, 0); */
 /* } */
 /*  */
+
+.copyrigth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}

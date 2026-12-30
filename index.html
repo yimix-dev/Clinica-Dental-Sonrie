@@ -26,6 +26,7 @@
               <li><a href="#doctores">Doctores</a></li>
               <li><a href="#testimonios">Testimonios</a></li>
               <li><a href="#preguntas">Preguntas frecuentes</a></li>
+              <li><a href="#ubicacion ">ubicación</a></li>
               <li><a href="#contacto">Contacto</a></li>
             </ul>
           </nav>
@@ -560,109 +561,95 @@
         </div>
       </section>
 
+      <!-- ==================== UBICACIÓN ==================== -->
+      <section
+        id="ubicacion"
+        class="ubicacion"
+        aria-labelledby="titulo-ubicacion"
+      >
+        <!-- Columna izquierda -->
+        <div class="ubicacion-info">
+          <p class="ubicacion-etiqueta">Ubicación</p>
+
+          <h2 id="titulo-ubicacion">
+            Estamos en zona 1.<br />
+            Ven a conocernos.
+          </h2>
+
+          <address class="ubicacion-datos">
+            <img src="assets/iconos/ubicacion.webp" alt="" />
+            <p>
+              Parque Central, 6.ª Avenida, Zona 1,<br />
+              Ciudad de Guatemala, Guatemala.
+            </p>
+          </address>
+
+          <div class="ubicacion-rutas">
+            <a
+              class="ruta-card"
+              href="https://www.google.com/maps/search/?api=1&query=Parque+Central,+Ciudad+de+Guatemala"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="assets/iconos/ubicacion.webp" alt="" />
+              <span class="ruta-texto">
+                <strong>Google Maps</strong>
+                <small>Abrir ruta</small>
+              </span>
+              <span class="ruta-flecha" aria-hidden="true">→</span>
+            </a>
+
+            <a
+              class="ruta-card"
+              href="https://waze.com/ul?q=Parque+Central,+Ciudad+de+Guatemala&navigate=yes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="assets/iconos/waze.webp" alt="" />
+              <span class="ruta-texto">
+                <strong>Waze</strong>
+                <small>Abrir ruta</small>
+              </span>
+              <span class="ruta-flecha" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="fotos-lugar">
+            <img
+              src="assets/ubicacion/fachada.webp"
+              alt="Fachada de la clínica"
+            />
+            <img
+              src="assets/ubicacion/recepcion.webp"
+              alt="Recepción de la clínica"
+            />
+          </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="ubicacion-mapa">
+          <iframe
+            src="https://maps.google.com/maps?q=Parque+Central,+Ciudad+de+Guatemala&output=embed"
+            title="Mapa de ubicación de la clínica"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
       <!-- ==================== CONTACTO ==================== -->
-      <section id="contacto" aria-labelledby="titulo-contacto">
+      <section id="agendar" aria-labelledby="titulo-agendar">
         <div>
-          <h2 id="titulo-contacto">Agenda tu cita</h2>
+          <h2 id="titulo-agendar">Agenda tu cita</h2>
 
           <p>
             Comunícate con nosotros para resolver tus dudas o programar una
             consulta.
           </p>
         </div>
-
-        <address>
-          <div>
-            <h3>Dirección</h3>
-            <p>
-              12 Avenida 5-45, Zona 10<br />
-              Ciudad de Guatemala, Guatemala
-            </p>
-          </div>
-
-          <div>
-            <h3>Teléfono</h3>
-            <p>
-              <a href="tel:+50222345678"> +502 2234-5678 </a>
-            </p>
-          </div>
-
-          <div>
-            <h3>WhatsApp</h3>
-            <p>
-              <a href="https://wa.me/50255555555"> +502 5555-5555 </a>
-            </p>
-          </div>
-
-          <div>
-            <h3>Correo electrónico</h3>
-            <p>
-              <a href="mailto:contacto@clinicadentalsonrie.com">
-                contacto@clinicadentalsonrie.com
-              </a>
-            </p>
-          </div>
-        </address>
-
-        <form action="#" method="post">
-          <div>
-            <label for="nombre"> Nombre </label>
-
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              autocomplete="name"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="telefono"> Teléfono </label>
-
-            <input
-              type="tel"
-              id="telefono"
-              name="telefono"
-              autocomplete="tel"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="correo"> Correo electrónico </label>
-
-            <input
-              type="email"
-              id="correo"
-              name="correo"
-              autocomplete="email"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="servicio"> Servicio de interés </label>
-
-            <select id="servicio" name="servicio">
-              <option value="">Selecciona un servicio</option>
-              <option value="limpieza">Limpieza dental</option>
-              <option value="ortodoncia">Ortodoncia</option>
-              <option value="blanqueamiento">Blanqueamiento dental</option>
-              <option value="restauraciones">Restauraciones dentales</option>
-              <option value="odontologia-infantil">Odontología infantil</option>
-              <option value="evaluacion">Evaluación dental</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="mensaje"> Mensaje </label>
-
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
-          </div>
-
-          <button type="submit">Solicitar cita</button>
-        </form>
+        <!-- aqui poner la URL de el formulario -->
+        <a href="" class="btn-agendar"></a>
+        <a href="#preguntas">Ver horarios de atencion</a>
       </section>
     </main>
 
@@ -685,7 +672,9 @@
         </ul>
       </nav>
 
-      <p>&copy; 2026 Clínica Dental Sonríe. Todos los derechos reservados.</p>
+      <p class="copyrigth">
+        &copy; 2026 Clínica Dental Sonríe. Todos los derechos reservados.
+      </p>
     </footer>
     <script src="script.js"></script>
   </body>
