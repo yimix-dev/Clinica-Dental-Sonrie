@@ -1549,18 +1549,38 @@ html {
   }
 }
 
-/* * {
-  outline: 2px solid red;
-} */
-
-/* . * { */
-/* outline: 5px solid rgb(0, 255, 0); */
-/* } */
-/*  */
-
 .copyrigth {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+}
+
+.boton-flotante {
+  position: fixed;
+  right: 1.5rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  padding: 0.9rem 1.5rem;
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  border: 2px solid var(--blanco);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(10, 37, 64, 0.3);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boton-flotante:hover {
+  transform: translateY(-2px);
+}
+
+.boton-flotante:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+/* Espacio para que el botón no tape el final del footer */
+footer {
+  padding-bottom: 6rem;
 }
