@@ -2,28 +2,29 @@
   --fuente-principal: "Helvetica Neue", Arial, sans-serif;
   --fuente-secundaria: "Segoe UI", sans-serif;
 
-  /* Colores del manual para referencia centralizada */
+  /* Colores del manual */
   --azul-oscuro: #0a2540;
   --azul-claro: #00a3e0;
   --blanco: #ffffff;
+
+  --altura-header: 5rem;
+  /* Evita que el encabezado tape los títulos al navegar */
+  scroll-padding-top: var(--altura-header);
 }
-/* Fuerza a que absolutamente todo el sitio use sans-serif por defecto */
+
 *,
 *::before,
 *::after {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
   font-family: var(--fuente-secundaria);
 }
 
-/* Aplica la fuente principal a los titulares y el color corporativo a los textos */
 body {
-  font-family: var(--fuente-secundaria);
   color: var(--azul-oscuro);
-  margin: 0;
-  padding: 0;
 }
 
-/* Asigna la fuente principal bold a todos los encabezados */
 h1,
 h2,
 h3,
@@ -33,72 +34,91 @@ h6 {
   font-family: var(--fuente-principal);
   color: var(--azul-oscuro);
 }
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-.inicio {
-  min-height: 100vh;
-  background-image: linear-gradient(
-      to right,
-      rgba(0, 0, 0, 0.8) 0%,
-      rgba(0, 0, 0, 0) 100%
-    ),
-    url("assets/inicio-fondo.webp");
 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  flex-direction: column;
-}
+/* ========== ENCABEZADO ========== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
 
-nav {
+  width: 100%;
+  height: var(--altura-header);
+  padding: 0 2rem;
+
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
 
-  padding: 1.5rem 4rem;
-}
-
-nav ul {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  font-family: var(--fuente-secundaria);
-  font-weight: 550;
-  font-size: 1rem;
+  background-color: rgba(10, 37, 64, 0.95);
 }
 
 .logo {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-
-  width: clamp(120px, 10vw, 250px);
-  height: auto;
-
-  z-index: 2;
+  display: block;
+  width: auto;
+  height: 3.5rem;
 }
 
-header {
-  background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(3px);
+header nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+header nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ========== INICIO ========== */
+.inicio {
+  min-height: 100vh;
+  padding-top: var(--altura-header);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)),
+    url("assets/inicio-fondo.webp") center / cover no-repeat;
 }
 
 .contenido-inicio {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 2rem 2rem;
+  padding: 2rem;
+}
+
+/* ========== ENCABEZADO EN PANTALLAS PEQUEÑAS ========== */
+@media (max-width: 1100px) {
+  :root {
+    --altura-header: 7rem;
+  }
+
+  header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  header nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  header nav ul {
+    width: max-content;
+    margin: 0 auto;
+    padding: 0.5rem 0;
+    gap: 1.5rem;
+  }
 }
 
 .textos-inicio {
@@ -1424,6 +1444,108 @@ html {
     max-width: none;
     height: 360px;
     margin-bottom: 32px;
+  }
+}
+
+/* ========== AGENDAR ========== */
+#agendar {
+  position: relative;
+  isolation: isolate; /* mantiene los dientes sobre el fondo y bajo el texto */
+  overflow: hidden;
+  display: grid;
+  gap: 1.25rem 3rem;
+  width: min(100% - 2rem, 62rem);
+  margin: 5rem auto;
+  padding: clamp(3.5rem, 6vw, 4rem) clamp(2rem, 6vw, 4rem);
+  background-color: var(--azul-oscuro);
+  border-radius: 2rem;
+  color: #f0f9ff;
+}
+
+#titulo-agendar {
+  margin-bottom: 1rem;
+  color: var(--blanco);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+#agendar p {
+  max-width: 45ch;
+  line-height: 1.6;
+}
+
+.btn-agendar {
+  padding: 1.15rem 2.75rem;
+  background-color: var(--azul-claro);
+  color: var(--azul-oscuro);
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 163, 224, 0.35);
+  transition: background-color 0.2s, translate 0.2s;
+}
+
+.btn-agendar:hover {
+  background-color: #f0f9ff;
+  translate: 0 -2px;
+}
+
+.btn-agendar:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 4px;
+}
+
+/* Isotipo del logo como decoración */
+#agendar::before,
+#agendar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: url("assets/diente-decoracion.webp") center / contain no-repeat;
+  opacity: 0.4;
+}
+
+#agendar::before {
+  top: 0.5rem;
+  right: 1rem;
+  rotate: 12deg;
+}
+
+#agendar::after {
+  right: 1rem;
+  bottom: 0.75rem;
+  rotate: -12deg;
+}
+
+/* Tablet en horizontal y escritorio: dos columnas */
+@media (min-width: 769px) {
+  #agendar {
+    grid-template-columns: 1fr auto;
+    align-items: center; /* centra el botón respecto al texto */
+  }
+
+  #agendar::before {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  #agendar::after {
+    right: auto;
+    left: 52%;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-agendar {
+    transition: none;
   }
 }
 
