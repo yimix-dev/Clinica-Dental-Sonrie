@@ -53,3 +53,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setTimeout(updateCarousel, 100);
 });
+
+// Botón flotante: aparece cuando no hay otro botón de agendar a la vista
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector("header");
+  const flotante = document.querySelector(".boton-flotante");
+  const objetivos = document.querySelectorAll(".agendar-inicio, #agendar");
+  const enPantalla = new Set();
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          enPantalla.add(entrada.target);
+        } else {
+          enPantalla.delete(entrada.target);
+        }
+      });
+
+      flotante.classList.toggle("visible", enPantalla.size === 0);
+    },
+    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }
+  );
+
+  objetivos.forEach((objetivo) => observador.observe(objetivo));
+});
